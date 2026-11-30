@@ -1,0 +1,350 @@
+/** special css **/
+
+@font-face {
+    font-family: Eurostile;
+    src: url('../fonts/waukegan-ldo-font/WaukeganLdo-ax19.ttf');
+    font-weight: normal;
+}
+@font-face {
+    font-family: Eurostile;
+    src: url('../fonts/waukegan-ldo-font/WaukeganLdoBold-ZVeK.ttf');
+    font-weight: bold;
+}
+
+@keyframes logoSwipe {
+    from {
+        left: 0;
+    }
+    to {
+        left: 59%;
+    }
+}
+
+@keyframes iconSwipe {
+    from {
+        left: 100%;
+    }
+    to {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* ------------- */
+
+/* Eigenes rundes Menü-Icon */
+.custom-burger {
+    background: none !important;
+    border: 0 !important;
+    padding: 0;
+    width: 3.25rem;
+    height: 3.25rem;
+}
+
+/* SVG */
+.menu-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+
+    /*fill: none;*/
+    /*stroke: currentColor;*/
+    /*stroke-width: 2;*/
+
+    transition: transform 0.45s ease;
+}
+
+/* Icon drehen */
+.custom-burger.is-active .menu-icon {
+    transform: rotate(90deg);
+}
+
+@media screen and (max-width: 1023px) {
+
+    .navbar-menu {
+        display: block;
+
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+
+        transform: translateY(-10px);
+
+        transition:
+                max-height 0.45s ease,
+                opacity 0.3s ease,
+                transform 0.45s ease;
+    }
+
+    .navbar-menu.is-active {
+        max-height: 500px;
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+/* ------------- */
+
+.slider-item {
+    background-position: center;
+}
+
+.has-background-image {
+    background:  center / cover no-repeat fixed;
+}
+
+html,
+body,
+.hero {
+    height: 100%;
+}
+
+.hero .hero-body .container {
+    background-color:rgba(255,255,255,0.5);
+}
+
+.navbar-menu {
+    background-color: buttonface;
+}
+
+#main a img {
+    width: 400px;
+}
+
+#main img {
+    width: 80%;
+    /*margin: 1rem 0;*/
+}
+
+.logo {
+    width: 40%;
+    position: absolute;
+    top: 1rem;
+    animation-name: logoSwipe;
+    animation-duration: 1s;
+    animation-fill-mode: forwards;
+}
+
+.svg-icon {
+    width: 100px;
+    height: 100px;
+}
+
+.icon-list {
+    display: grid;
+    gap: 0.7rem;
+   position: relative;
+}
+
+.icon-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: white;
+    text-decoration: none;
+    font-family: Eurostile;
+    font-size: 2rem;
+    font-weight: bold;
+    background-color:rgba(0,0,0,0.2);
+    padding-right: 2rem;
+    text-transform: uppercase;
+}
+
+@media screen and (min-width: 768px) {
+    .icon-list {
+        animation-name: iconSwipe;
+        animation-duration: 1s;
+        animation-fill-mode: forwards;
+
+    }
+}
+
+.hero-button {
+    color: white;
+}
+
+.hero-button:hover {
+    color: #5fdfff;
+
+}
+
+.hero-button a,
+.hero-button svg {
+    color: inherit;
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+.icon-list .language-select a {
+    justify-content: center;
+}
+
+.icon-list svg {
+    width: 100px;
+    height: 100px;
+}
+
+.blog-index li.listitem {
+     list-style-image: url('/assets/image/blog/splash.svg')
+}
+.corona-counter {
+    width: 8rem;
+    height: 8rem;
+    background-image: url('/assets/image/blog/splash.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    position: relative;
+    margin: 0 auto;
+}
+
+.lockdown-day {
+    position: absolute;
+    left:0;
+    right:0;
+    top:1.7rem;
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+}
+
+span.drama {
+    color: red;
+    font-weight: bold;
+}
+
+ul > li > dl {
+    display: inline;
+    font-weight: bold;
+}
+
+ul > li > dd {
+    display: inline;
+    font-weight: normal;
+    margin-left: 0 !important;
+}
+
+h1, h2, h3 {
+    font-family: Eurostile;
+    text-transform: uppercase;
+    color: #6E9EC6 !important;
+}
+
+h2 {
+    font-size: 3em !important;
+    font-weight: normal !important;
+}
+h3 {
+    margin-top: 1rem;
+    font-size: 2em !important;
+    font-weight: normal !important;
+}
+
+h1 {
+    text-transform: uppercase;
+    font-size: 4rem !important;
+    font-weight: bold;
+}
+h4 {
+    font-weight: bold !important;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem !important;
+}
+
+footer {
+    background-color: #6E9EC6 !important;
+}
+
+footer p,
+footer a {
+    color: white;
+}
+
+/* faq */
+details[open] > summary {
+    font-weight: 700;
+}
+
+summary {
+    font-weight:bold;
+}
+
+details {
+    margin-bottom: 0.5rem;
+}
+
+
+.experiences-result {
+    padding: 0.5rem;
+    margin-top: 1rem;
+}
+
+.experiences-result .card-header-title {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.experiences-result .card-content {
+    padding-top: 0;
+}
+
+/* skill tags */
+.skill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .35em;
+
+    padding: .35em .8em;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+
+    color: inherit;
+
+    font: inherit;
+    cursor: pointer;
+}
+
+.skill-tag[aria-pressed="true"]::after {
+    content: "×";
+    width: auto;
+    opacity: 1;
+}
+
+p.small {
+    font-size: 0.8rem;
+}
+
+/*GLightbox styles*/
+
+.glightbox-clean .gslide-description {
+    background-color: black !important;
+}
+
+.glightbox-clean .gslide-description div,
+.glightbox-clean .gslide-description h4 {
+    color: white !important;
+}
+
+div.gallery {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, 18rem), 1fr)
+    );
+    gap: 1rem;
+}
+
+div.gallery a {
+    display: flex;
+    aspect-ratio: 1 / 1;
+    align-items: center;
+    justify-content: center;
+    background: white;
+}
+
+div.gallery img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

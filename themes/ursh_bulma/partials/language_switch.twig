@@ -1,0 +1,9 @@
+<!-- begin language switch -->
+<div>
+    {% if Cookie.isCookie(config.language_switch_variable) != true %}
+        {% set lang = meta.lang %}
+    {%  else %}
+        {% set lang = Cookie.getCookie(config.language_switch_variable) %}
+    {% endif %}
+    <a id="language" href="{{ meta.lang == 'de' ? '/' : '/de' }}">{{ meta.lang == 'de' ? 'English' : 'Deutsch' }}</a>
+</div>

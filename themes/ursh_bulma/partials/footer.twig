@@ -1,0 +1,59 @@
+<footer class="footer">
+    <div class="container">
+        <div class="columns">
+            {% if meta.lang == 'de' %}
+                <div class="column content">
+                    <p>
+                        <strong>Arbeit</strong><br>
+                        <a href="{{ 'de/work/cv'|link }}">Lebenslauf</a><br>
+                        <a href="{{ 'de/work/experience'|link }}">Schon mal gemacht</a><br>
+                        <a href="{{ 'de/work/faq'|link }}">FAQ</a><br>
+                    </p>
+                </div>
+                <div class="column content">
+                    <p>
+                        <strong>Begeisterung</strong><br>
+                        <a href="{{ 'de/tango'|link }}">Tango</a><br>
+                        <a href="{{ 'de/citroen'|link }}">Citro&euml;n</a><br>
+                    </p>
+                </div>
+                <div class="column content">
+                    <p>
+                        <strong>Apropos</strong><br>
+                        <a href="{{ 'de/about'|link }}">Impressum & Datenschutz</a><br>
+                        <a href="mailto:info@urs-hochstrasser.ch">info@urs-hochstrasser.ch</a><br>
+                        &nbsp;<br>
+                        <strong>Sprache</strong><br>
+                        <a href="/">English</a><br>
+                    </p>
+                </div>
+            {% else %}
+                <div class="column content">
+                    <p>
+                        <strong>Work</strong><br>
+                        <a href="{{ 'en/work/cv'|link }}">CV</a><br>
+                        <a href="{{ 'en/work/experience'|link }}">Done That</a><br>
+                        <a href="{{ 'en/work/faq'|link }}">FAQ</a><br>
+                    </p>
+                </div>
+                <div class="column content">
+                    <p>
+                        <strong>Passion</strong><br>
+                        <a href="{{ 'en/tango'|link }}">Tango</a><br>
+                        <a href="{{ 'en/citroen'|link }}">Citro&euml;n</a><br>
+                    </p>
+                </div>
+                <div class="column content">
+                    <p>
+                        <strong>About</strong><br>
+                        <a href="{{ 'en/about'|link }}">Imprint & Privacy Policy</a><br>
+                        <a href="mailto:info@urs-hochstrasser.ch">info@urs-hochstrasser.ch</a><br>
+                        &nbsp;<br>
+                        <strong>Language</strong><br>
+                        <a href="{{ 'de'|link }}">Deutsch</a><br>
+                    </p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</footer>

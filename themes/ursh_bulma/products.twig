@@ -1,0 +1,46 @@
+{% extends "partials/base.twig" %}
+
+{% block content %}
+    <div class="section">
+        <div class="container">
+            <div class="content">
+                {{ content }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Start Product Cards -->
+    <section class="section">
+        <div class="container">
+            <div class="columns">
+                {% for page in pages(current_page.id)|sort_by(['meta', 'sequence']) %}
+                    {% if (not page.hidden) %}
+                        <div class="column">
+                            <div class="card">
+                                <div class="card-image">
+                                    <figure class="image is-4by3">
+                                        <a href="{{ page.url }}">
+                                            <img src="{{ assets_url }}/image/{{ page.meta.picture }}" alt="">
+                                        </a>
+                                    </figure>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="title">{{ page.title }}</h3>
+                                    <p class="subtitle">{{ page.meta.subtitle }}</p>
+                                    <p>{{ page.meta.description }}</p>
+                                    <h4 class="has-text-right has-text-weight-bold">{{ page.meta.price }}</h4>
+                                    <p>
+                                        <a href="{{ page.url }}" class="button is-link is-outlined">Details</a>&nbsp;
+                                        <a href="/de/daumenkino/bestellung" class="button is-link">Bestellen</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <!-- End Product Cards -->
+
+{% endblock %}

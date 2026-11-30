@@ -1,0 +1,45 @@
+{% extends "partials/base.twig" %}
+
+{% block content %}
+    <div class="section">
+        <div class="container">
+            <div class="content">
+                <h1>{{ meta.title }}</h1>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="columns">
+                <div class="column is-half">
+                    <figure>
+                        <img src="{{ assets_url }}/image/{{ meta.recto }}" alt="">
+                    </figure>
+                </div>
+                <div class="column is-half">
+                    <figure>
+                        <img src="{{ assets_url }}/image/{{ meta.verso }}" alt="">
+                    </figure>
+                </div>
+            </div>
+            <div class="columns">
+                <div class="column is-full">
+                    <p class="subtitle">{{ meta.subtitle }}</p>
+                    <p>{{ meta.description }}</p>
+                    <div class="content">
+                        {{ content }}
+                    </div>
+                    <h4 class="has-text-weight-bold">{{ meta.lang == 'de' ? 'Preis' : 'Price' }}: {{ meta.price }}</h4>
+                    <p>&nbsp;</p>
+                    <p>
+                        <a href="{{ pages(current_page.id, offset=-1)|first.url }}" class="button is-link is-outlined">Zurück</a>
+                        <a href="/de/daumenkino/bestellung" class="button is-link">Bestellen</a>&nbsp;
+                    </p>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+{% endblock %}

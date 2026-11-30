@@ -1,0 +1,19 @@
+{% extends "partials/base.twig" %}
+
+{% block content %}
+    <div class="section">
+        <div class="container">
+            <div class="content">
+                {{ content }}
+                <!-- Start FAQ Engine -->
+                {% for question in meta.faq %}
+                    <details name="shipping-faq"> <summary>{{ question.q }}</summary>
+                        <p>{{ question.a }}</p>
+                    </details>
+                {% endfor %}
+                <!-- End FAQ Engine -->
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

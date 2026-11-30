@@ -1,0 +1,47 @@
+{% extends "partials/base.twig" %}
+
+{% block content %}
+    <div class="section">
+        <div class="container">
+            <div class="content">
+                <div class="columns">
+                    <div id="main" class="column is-three-quarters">
+                        {{ content }}
+                    </div>
+                    <div class="column">
+                        <div class="content has-background-light" style="border-radius: 1rem 1rem 0 0; padding: 1rem;">
+                            <div class="corona-counter">
+                                <div class="lockdown-day">{{ meta.lockdown_day }}</div>
+                            </div>
+                        </div>
+                        <div class="content">
+                            <img src="{{ base_url }}/assets/image/{{ meta.picture }}" alt="">
+                        </div>
+                        <div class="content has-background-light" style="border-radius: 0 0 1rem 1rem; padding: 1rem;">
+                            <h3>Blog-Einträge</h3>
+
+                            <ul class="col blog-index">
+                                {% set has_items = false %}
+                                {% for page in pages|sort_by(['meta', 'date']) %}
+                                    {% if (page.meta.type == 'blog') and (not page.hidden) %}
+                                        <li class="listitem">
+                                            <strong>{{ page.meta.date|date('D, j. M Y') }}<br><a
+                                                        href="{{ page.url }}">{{ page.title }}</a></strong><br>
+                                            {{ page.meta.intro }}
+                                        </li>
+                                        {% set has_items = true %}
+                                    {% endif %}
+                                {% endfor %}
+                                {% if not has_items %}
+                                    <p class="info">Zur Zeit keine Blog-Einträge.</p>
+                                {% endif %}
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

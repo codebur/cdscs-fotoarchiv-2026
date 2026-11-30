@@ -1,0 +1,87 @@
+<nav class="navbar" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand has-background-dark">
+        <a class="navbar-item" href="/" title="Home">
+            <img src="{{ theme_url }}/image/urs-logo-white-sans.svg" width="180" height="28">
+        </a>
+        <button
+            class="navbar-burger custom-burger"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="main-navigation"
+        >
+            <svg
+                class="menu-icon">
+                <use xlink:href="#icon-u"></use>
+            </svg>
+        </button>
+    </div>
+
+    <div id="main-navigation" class="navbar-menu">
+        <div class="navbar-start">
+
+{#            {% for page in pages(meta.lang)|sort_by(['meta', 'sequence']) %}#}
+{#                {% if page.title and not page.hidden %}#}
+{#                    {% if page.tree_node.children %}#}
+{#                        <div class="navbar-item has-dropdown is-hoverable">#}
+{#                    {% endif %}#}
+{#                    <a href="{{ page.url }}"#}
+{#                       class="navbar-item{% if page.id == current_page.id %} is-active{% endif %}{% if page.tree_node.children|length %} navbar-link{% endif %}">#}
+{#                        {{ page.title }}#}
+{#                    </a>#}
+{#                    {% if page.tree_node.children %}#}
+{#                        <div class="navbar-dropdown is-right">#}
+{#                            {% for child in page.tree_node.children %}#}
+{#                                <a href="{{ child.page.url }}" class="navbar-item">#}
+{#                                    {{ child.page.title }}#}
+{#                                </a>#}
+{#                            {% endfor %}#}
+{#                        </div>#}
+{#                        </div>#}
+{#                    {% endif %}#}
+{#                {% endif %}#}
+{#            {% endfor %}#}
+
+        </div>
+
+        <div class="navbar-end">
+
+
+            {% for page in pages("de/about")|sort_by(['meta', 'Sequence']) %}
+                {% if page.title and not page.hidden %}
+                    <a href="{{ page.url }}"
+                       class="navbar-item{% if page.id == current_page.id %} is-active{% endif %}">
+                        {{ page.title }}
+                    </a>
+                {% endif %}
+            {% endfor %}
+
+            <!--<a class="navbar-item">
+                Kontakt
+            </a>
+            <a class="navbar-item">
+                Impressum
+            </a>
+            <div class="navbar-item has-dropdown is-hoverable">
+                <a class="navbar-link">
+                    Keller
+                </a>
+
+                <div class="navbar-dropdown is-right">
+                    <a class="navbar-item">
+                        Wer?
+                    </a>
+                    <a class="navbar-item">
+                        Inspiration
+                    </a>
+                    <a class="navbar-item">
+                        Leidenschaft
+                    </a>
+                    <hr class="navbar-divider">
+                    <a class="navbar-item">
+                        Was sonst noch so anliegt
+                    </a>
+                </div>
+            </div>-->
+        </div>
+    </div>
+</nav>

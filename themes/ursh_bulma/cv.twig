@@ -1,0 +1,176 @@
+{% extends "partials/base.twig" %}
+
+{% block content %}
+<div class="section">
+    <div class="container">
+        <div class="content">
+            <h1>{{ meta.title }}</h1>
+        </div>
+    </div>
+</div>
+
+{% if meta.bg_image is defined %}
+<section class="section has-background-image"
+         style="background-image:url('{{ base_url }}/assets/image/{{ meta.bg_image }}');">
+    {% else %}
+    <section class="section">
+        {% endif %}
+        <div class="container">
+            <div class="columns">
+                <div class="column is-one-third">
+                    <figure>
+                        <img src="{{ assets_url }}/image/aboutme/{{ meta.picture }}" alt="">
+                    </figure>
+                    <div class="content">
+                        <h3>{{ meta.lang == 'de' ? 'Kontakt' : 'Contact' }}</h3>
+                        Basel · +41 79 435 41 53 · <a
+                                href="mailto:info@urs-hochstrasser.ch">info@urs-hochstrasser.ch</a>
+                        LinkedIn: <a href="{{ meta.linkedin }}">linkedin.com/in/urs-hochstrasser-45026436/</a>
+                        {% if meta.lang == 'de' %}
+                            <h3>Ausbildung</h3>
+                            <ul>
+                                <li><b>Staatsexamen Pharmazie</b><br>
+                                    Universität Basel, 1991
+                                </li>
+                                <li>
+                                    <b>IT / Softwareentwicklung – berufsbegleitende autodidaktische
+                                        Qualifikation</b><br>
+                                    Kontinuierliche praktische Weiterentwicklung in Webtechnologien,
+                                    Softwareentwicklung, PHP-Frameworks und Development Tools über die gesamte
+                                    IT-Laufbahn hinweg –
+                                    projektbezogen und an konkreten Anforderungen orientiert.
+                                </li>
+                            </ul>
+
+                            <h3>Sprachen</h3>
+                            <ul>
+                                <li>
+                                    <dl>
+                                        Deutsch:
+                                    </dl>
+                                    <dd>
+                                        Muttersprache
+                                    </dd>
+                                </li>
+                                <li>
+                                    <dl>
+                                        Englisch:
+                                    </dl>
+                                    <dd>
+                                        fliessend
+                                    </dd>
+                                </li>
+                                <li>
+                                    <dl>
+                                        Franz&ouml;sisch:
+                                    </dl>
+                                    <dd>
+                                        fliessend
+                                    </dd>
+                                </li>
+                                <li>
+                                    <dl>
+                                        Italienisch, Russisch, Griechisch, Latein:
+                                    </dl>
+                                    <dd>
+                                        Grundkenntnisse
+                                    </dd>
+                                </li>
+                            </ul>
+                            <h3>Interessen</h3>
+                            <p>
+                                Sprachen und Schreiben · langjähriges Engagement im Citroën-DS-Club · Tango Argentino
+                            </p>
+                            <h3>Referenzen</h3>
+                            <p>
+                                Referenzen werden auf Anfrage gerne bekannt gegeben.
+                            </p>
+                            <p>&nbsp;</p>
+                            <h2>Downloads & Links</h2>
+                            <ul>
+                                <li><a href="{{ base_url }}/assets/pdf/{{ meta.cv_de }}">CV
+                                        deutsch (PDF, 168K)</a></li>
+                                <li><a href="{{ meta.linkedin }}">LinkedIn Profil</a>
+                                </li>
+                                <li><a href="{{ meta.xing }}">xing Profil</a></li>
+                            </ul>
+                        {% else %}
+                            <h3>Education</h3>
+                            <ul>
+                                <li><b>Staatsexamen Pharmazie</b><br>
+                                    University of Basel, 1991
+                                </li>
+                                <li>
+                                    <b>IT / Software Development – Self-taught, while working Qualification</b><br>
+                                    Ongoing practical development in web technologies,
+                                    software development, PHP frameworks and development tools throughout my IT
+                                    career
+                                </li>
+                            </ul>
+                            <h3>Languages</h3>
+                            <ul>
+                                <li>
+                                    <dl>
+                                        German:
+                                    </dl>
+                                    <dd>
+                                        Mother tongue
+                                    </dd>
+                                </li>
+                                <li>
+                                    <dl>
+                                        English:
+                                    </dl>
+                                    <dd>
+                                        Fluent
+                                    </dd>
+                                </li>
+                                <li>
+                                    <dl>
+                                        French:
+                                    </dl>
+                                    <dd>
+                                        Fluent
+                                    </dd>
+                                </li>
+                                <li>
+                                    <dl>
+                                        Italian, Russian, Greek, Latin:
+                                    </dl>
+                                    <dd>
+                                        Basic knowledge
+                                    </dd>
+                                </li>
+                            </ul>
+                            <h3>Passions</h3>
+                            <p>
+                                Language & Writing · long-standing involvement in the Swiss Citroën DS Club · Tango
+                                Argentino
+                            </p>
+                            <h3>References</h3>
+                            <p>
+                                References will be provided on request.
+                            </p>
+                            <p>&nbsp;</p>
+                            <h2>Downloads & Links</h2>
+                            <ul>
+                                <li><a href="{{ base_url }}/assets/pdf/{{ meta.cv_en }}">CV
+                                        english (PDF, 168K)</a></li>
+                                <li><a href="https://www.linkedin.com/in/urs-hochstrasser-45026436/">LinkedIn
+                                        Profile</a>
+                                </li>
+                                <li><a href="{{ meta.xing }}">xing Profile</a></li>
+                            </ul>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="column is-two-thirds">
+                    <div class="content">
+                        {{ content }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% endblock %}

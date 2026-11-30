@@ -1,0 +1,44 @@
+<section class="hero is-fullheight-with-navbar has-background-image"
+         style="background-image:url('{{ base_url }}/assets/image/{{ meta.bg_image }}');">
+    <div class="hero-body">
+        {% if meta.has_content is defined %}
+            {{ content }}
+        {% endif %}
+        {% if meta.logo is defined %}
+            <a href="/" title="Home">
+                <img src="{{ theme_url }}/image/urs-logo-white.svg" class="logo">
+            </a>
+        {% endif %}
+        {% if meta.icons is defined %}
+            <nav class="icon-list">
+                {% for icon in meta.icons %}
+                    {% set item = icon|split('|') %}
+                    <div class="hero-button">
+                        {% set iconlink = "#{meta.lang}/#{item[1]}" %}
+                        <a href="{{ iconlink|link }}">
+                            <svg class="svg-icon">
+                                <use xlink:href="#{{ item[0] }}"></use>
+                            </svg>
+                            <span class="icon_label">{{ item[2] }}</span>
+                        </a>
+                    </div>
+                {% endfor %}
+                <div class="language-select">
+                    <a id="language" href="{{ (meta.lang == 'de' ? '/' : 'de')|link }}">
+                        <i lass="fa fa-arrow-right"></i>{{ meta.lang == 'de' ? 'English' : 'Deutsch' }}
+                    </a>
+                </div>
+            </nav>
+        {% endif %}
+    </div>
+    {% if meta.button is defined %}
+        <div class="hero-foot">
+            <nav class="level">
+                <div class="level-item level-right">
+                    <p style="padding: 2rem;"><a href="{{ meta.button_link|link }}"
+                                                 class="button is-link is-large">{{ meta.button }}</a></p>
+                </div>
+            </nav>
+        </div>
+    {% endif %}
+</section>

@@ -1,0 +1,93 @@
+<!-- begin cookie notice -->
+<style>
+    #consent_cookie_banner {
+        z-index: 1000;
+    }
+
+    .cookie_banner.c-text {
+        color: #1B49A6;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: white;
+        font-size: 1rem;
+        display: flex;
+        justify-content: center;
+    }
+
+    .cookie_banner.c-text p {
+        font-family: Helvetica, Arial, sans-serif;
+        padding: 20px !important;
+    }
+
+    .c-text a:after {
+        height: 0;
+    }
+
+    .cookie_banner.c-text .i4-form__button-container {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        padding: 14px 8px;
+    }
+
+    .cookie_banner.c-text .i4-form__button-container .i4-button__primary {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+        border: 2px #1B49A6 solid;
+        background-color: #1B49A6 !important;
+        color: white;
+        cursor: pointer;
+    }
+
+    .c-consent__notice {
+        position: relative;
+    }
+
+    .c-consent__notice p {
+        padding: 20px;
+        max-width: 100%;
+        margin-bottom: 0;
+    }
+</style>
+<div class="cookie_banner c-text" id="consent_cookie_banner">
+
+    <div class="c-consent__notice">
+        {% if meta.lang == 'de' %}
+            <p>Diese Website setzt nur Cookies, die für ihre Funktion notwendig sind. Es werden keine Fremdcookies
+                gesetzt.</p>
+        {% else %}
+            <p>This website only sets cookies necessary for its functioning. No third-party cookies are set.</p>
+        {% endif %}
+    </div>
+
+    <div>
+        <div class="i4-form__button-container">
+            <button class="i4-button i4-button__primary" id="consent_button">
+                {% if meta.lang == 'de' %}
+                    Alles klar!
+                {% else %}
+                    Got it!
+                {% endif %}
+            </button>
+        </div>
+    </div>
+    <!-- end cookie notice -->
+</div>
+<script>
+    function consent_set_cookie() {
+        window.addEventListener('load', (event) => {
+            document.querySelector('button#consent_button').addEventListener('click', (event) => {
+                // alert('Setting Cookie');
+                const cookieValue = 'a%3A1%3A%7Bi%3A0%3Bs%3A9%3A%22necessary%22%3B%7D'; // serialized php array ['necessary']
+                const currentDate = new Date();
+                const expirationDate = new Date(currentDate.getFullYear() + 1, currentDate.getMonth(), currentDate.getDate());
+                const cookieExpiration = expirationDate.toString();
+                document.cookie = '{{ config.cookie_consent_variable }}=' + cookieValue + '; Path=/; Expires=' + cookieExpiration;
+                location.reload();
+            });
+        });
+    };
+    consent_set_cookie();
+</script>

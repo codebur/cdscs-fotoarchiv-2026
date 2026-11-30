@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="{{ meta.lang ? meta.lang : 'de' }}">
+<head>
+    {% if meta.description %}
+        <meta name="description" content="{{ meta.description|striptags }}"/>
+    {% endif %}
+    {% if meta.robots %}
+        <meta name="robots" content="{{ meta.robots }}"/>
+    {% endif %}
+
+    {% if current_page %}
+        <link rel="canonical" href="{{ current_page.url }}"/>
+    {% endif %}
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="copyright" content="Copyright (c) Urs Hochstrasser">
+    <meta property="og:title" content="{{ meta.title }}">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{{ base_url }}/assets/image/{{ meta.picture }}">
+    <meta property="og:url" content="{{ current_page.url }}">
+    <meta property="og:locale" content="de_CH">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ meta.title }}">
+    <meta name="twitter:image" content="{{ base_url }}/assets/image/{{ meta.picture }}">
+    <link rel="icon" href="{{ base_url }}/assets/image/favicon/favicon.ico" sizes="48x48">
+    <link rel="apple-touch-icon" href="{{ base_url }}/assets/favicon/image/apple-touch-icon.png">
+    <link rel="manifest" href="{{ base_url }}/site.webmanifest">
+    <title>{% if meta.title %}{{ meta.title }} | {% endif %}{{ site_title }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.8.0/css/bulma.min.css">
+    {# <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.4/dist/css/bulma-carousel.min.css"> #}
+    <link rel="stylesheet" href="{{ theme_url }}/css/ursh.css">
+    <link rel="stylesheet" href="{{ theme_url }}/css/font-awesome.min.css">
+    {#  <script defer src="https://use.fontawesome.com/releases/v5.3.1/js/all.js"></script> #}
+    {# <script src="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.4/dist/js/bulma-carousel.min.js"></script> #}
+    <link rel="stylesheet" href="{{ theme_url }}/css/glightbox.min.css">
+    <script src="{{ theme_url }}/javascript/glightbox.min.js"></script>
+</head>
+<body class="{{ meta.template }}">
+{{ include('partials/svg-sprites.twig') }}
+
+{% if meta.header is defined %}
+    {% if meta.header != false %}
+        {{ include('partials/header.twig') }}
+    {% endif %}
+{% else %}
+    {{ include('partials/header.twig') }}
+{% endif %}
+
+{% block content %}
+    <div class="section">
+        <div class="container">
+            <div class="content">
+                {{ content }}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{# {% set sprache = 'de' %} #}
+{% if meta.footer is defined %}
+    {% if meta.footer != false %}
+        {{ include('partials/footer.twig') }}
+    {% endif %}
+{% else %}
+    {{ include('partials/footer.twig') }}
+
+{% endif %}
+{% if Cookie.isCookie(config.cookie_consent_variable) != true %}
+    {{ include('partials/cookie_notice.twig') }}
+{% endif %}
+
+<script>
+    {#
+    /* Hamburger action script by urs-hochstrasser.ch */
+    window.addEventListener('load', function (event) {
+        const hamburger = document.querySelectorAll('.navbar-burger')[0];
+        const navList = document.getElementById(hamburger.getAttribute('data-target'));
+        var expanded = false;
+        hamburger.addEventListener('click', function (event) {
+            if (expanded == true) {
+                navList.setAttribute('style', 'display: none');
+                expanded = false;
+            } else {
+                navList.setAttribute('style', 'display: block');
+                expanded = true;
+            }
+        });
+    });
+    #}
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const burger = document.querySelector('.custom-burger');
+        const menu = document.getElementById('main-navigation');
+
+        if (burger != null) {
+            burger.addEventListener('click', () => {
+
+                const active = burger.classList.toggle('is-active');
+
+                menu.classList.toggle('is-active', active);
+
+                burger.setAttribute('aria-expanded', active);
+                burger.setAttribute(
+                    'aria-label',
+                    active ? 'Menü schliessen' : 'Menü öffnen'
+                );
+            });
+
+        }
+
+    });
+</script>
+</body>
+</html>

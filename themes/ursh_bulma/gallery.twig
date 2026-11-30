@@ -1,0 +1,119 @@
+{% extends "partials/base.twig" %}
+
+{% block content %}
+    <div class="section">
+        <div class="container">
+            <div class="content">
+                {{ content }}
+            </div>
+        </div>
+    </div>
+
+    {% if meta.bg_image is defined %}
+        <section class="section has-background-image"
+        style="background-image:url('{{ base_url }}/assets/image/{{ meta.bg_image }}');">
+    {% else %}
+        <section class="section">
+    {% endif %}
+    <div class="container">
+        <div class="content gallery">
+
+            {% set path = "/assets/gallery/#{meta.gallery}/" %}
+
+{#            Via Images:#}
+{#            {% set list = GalleryImages.get(path) %}#}
+
+            {% set images = gallery_data(meta.gallery) %}
+            {% set captions = gallery_captions(meta.gallery, meta.lang) %}
+
+{#            {{ dump(captions) }}#}
+
+            {% for filename, image in images %}
+
+                {% set caption = captions[filename] %}
+{#                {{ dump(caption) }}#}
+
+                {% set title = caption.caption %}
+
+                {% set description_r = [caption.title] %}
+                {% set description_r = description_r|merge([image.datetime|date('Y')]) %}
+                {% set description_r = description_r|merge(["#{image.dimensions}"]) %}
+                {% if (image.latitude > 0 and image.longitude > 0) %}
+                    {% set description_r = description_r|merge(["GPS: #{image.latitude|round(4)}, #{image.longitude|round(4)}"]) %}
+                {% endif %}
+                {% if (image.model) %}
+                    {% set description_r = description_r|merge([image.model]) %}
+                {% endif %}
+                {% if (image.film > 0) %}
+                    {% set description_r = description_r|merge(["<i class='fa fa-film'></i>"]) %}
+                {% endif %}
+                {% set description = description_r|join('&nbsp;&bull;&nbsp;') %}
+
+                {% set alt = caption.alt %}
+
+                    <a href="{{ path }}/{{ filename }}"
+                       class="glightbox"
+                       data-glightbox="title: {{ title }}; description: {{ description }}"
+                    >
+                        <img src="{{ path }}/thumbnails/{{ filename }}"
+                             alt="{{ alt }}">
+                    </a>
+
+            {% endfor %}
+
+{#            {% for item in list %}#}
+
+{#                <a href="{{ path }}/{{ item.image }}"#}
+{#                   class="glightbox"#}
+{#                   data-glightbox="title: Expo 02 Neuchâtel; description: Die künstliche Insel"#}
+{#                >#}
+{#                    <img src="{{ path }}/{{ item.thumb }}"#}
+{#                         alt="Beschreibung">#}
+{#                </a>#}
+
+{#            {% endfor %}#}
+
+{#            <a href="/assets/gallery/favourites/ExpoC09.jpeg"#}
+{#               class="glightbox"#}
+{#               data-glightbox="title: Expo 02 Neuchâtel; description: Die künstliche Insel"#}
+{#            >#}
+{#                <img src="/assets/gallery/favourites/thumbnails/ExpoC09.jpeg"#}
+{#                     alt="Beschreibung">#}
+{#            </a>#}
+
+{#            <a href="/assets/gallery/favourites/IMAG0519.jpeg"#}
+{#               class="glightbox"#}
+{#               data-glightbox="title: EuroCitro 2003; description: Eine DS Gang unterwegs"#}
+{#            >#}
+{#                <img src="/assets/gallery/favourites/thumbnails/IMAG0519.jpeg"#}
+{#                     alt="Beschreibung">#}
+{#            </a>#}
+
+{#            <a href="/assets/gallery/favourites/tueb_0202.jpeg"#}
+{#               class="glightbox"#}
+{#               data-glightbox="title: Tübingen 2000; description: Der Neckar, das stille Gewässer"#}
+{#            >#}
+{#                <img src="/assets/gallery/favourites/thumbnails/tueb_0202.jpeg"#}
+{#                     alt="Beschreibung">#}
+{#            </a>#}
+
+{#            <a href="/assets/gallery/favourites/GR1988b-13s.jpeg"#}
+{#               class="glightbox"#}
+{#               data-glightbox="title: Griechenland 1988; description: Schafe haben Vortritt"#}
+{#            >#}
+{#                <img src="/assets/gallery/favourites/thumbnails/GR1988b-13s.jpeg"#}
+{#                     alt="Beschreibung">#}
+{#            </a>#}
+
+        </div>
+    </div>
+    </section>
+
+            <script>
+                const lightbox = GLightbox({
+                    selector: '.glightbox',
+                    loop: true
+                });
+            </script>
+
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends "partials/base.twig" %}
+
+{% block content %}
+    <div class="section">
+        <div class="container">
+            <div class="content">
+                {{ content }}
+            </div>
+            <div class="columns">
+                <div class="column">
+
+                    {#                {% set experiences = pages("en/work/experience") %} #}
+                    {% set experiences = pages(meta.experiencelocation) %}
+
+                    {% set skillTree = {} %}
+
+                    {% for experience in experiences %}
+
+                        {% for skill in experience.meta.skills %}
+
+                            {% set category = meta.SkillDefinitions[skill].category %}
+
+                            {# Kategorie anlegen, falls noch nicht vorhanden #}
+                            {% if skillTree[category] is not defined %}
+                                {% set skillTree = skillTree|merge({
+                                    (category): {}
+                                }) %}
+                            {% endif %}
+
+                            {# Skill innerhalb der Kategorie anlegen #}
+                            {% if skillTree[category][skill] is not defined %}
+                                {% set skillTree = skillTree|merge({
+                                    (category): skillTree[category]|merge({
+                                        (skill): []
+                                    })
+                                }) %}
+                            {% endif %}
+
+                            {# Experience hinzufügen #}
+                            {% set skillTree = skillTree|merge({
+                                (category): skillTree[category]|merge({
+                                    (skill): skillTree[category][skill]|merge([
+                                        experience
+                                    ])
+                                })
+                            }) %}
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                    {% for category, categorySkills in skillTree %}
+
+                        <h4>{{ category }}</h4>
+
+                        {% for skill, skillExperiences in categorySkills %}
+
+                            <button data-skill="{{ skill }}"
+                                    type="button"
+                                    class="skill-tag"
+                                    data-skill="{{ skill }}"
+                                    aria-pressed="false"
+                            >
+                                {{ skill }}
+                            </button>
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                </div>
+                <div class="column">
+
+                    <div class="experiences-result">
+                        {% for experience in experiences %}
+
+                            <article
+                                    class="experience card"
+                                    data-skills="{{ experience.meta.skills|join(' ') }}"
+                            >
+                                <header>
+                                    <h3 class="card-header-title is-centered">{{ experience.meta.title }}</h3>
+                                </header>
+                                <div class="experience-content card-content">
+                                    <h4>
+                                        {{ experience.meta.company }}
+                                        ({{ experience.meta.period }})
+                                    </h4>
+                                    <p>{{ experience.id|content }}</p>
+                                    <p class="small">{{ experience.meta.skills|join(', ') }}</p>
+                                </div>
+                            </article>
+
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        function filterExperiences() {
+            //
+            // document.querySelectorAll('article.experience').forEach(experience => {
+            //     experience.style.display = 'none';
+            // });
+
+            const selected = [
+                ...document.querySelectorAll(
+                    '.skill-tag[aria-pressed="true"]'
+                )
+            ].map(tag => tag.dataset.skill);
+
+            document.querySelectorAll('.experience').forEach(experience => {
+                let skillArray = experience.dataset.skills;
+                if (skillArray) {
+                    const skills = skillArray.split(' ');
+
+                    const matches =
+                        selected.some(skill => skills.includes(skill));
+
+                    experience.hidden = !matches;
+
+                }
+
+                if (experience.hidden) {
+                    experience.style.display = 'none';
+                } else {
+                    experience.style.display = 'block';
+                }
+            });
+        }
+
+        const skillTags = document.querySelectorAll('.skill-tag');
+        console.log(skillTags);
+
+        skillTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                const active = tag.getAttribute('aria-pressed') === 'true';
+
+                tag.setAttribute('aria-pressed', String(!active));
+
+                filterExperiences();
+            });
+        });
+
+        document.querySelectorAll('article.experience').forEach(experience => {
+            experience.style.display = 'none';
+        });
+
+    </script>
+
+{% endblock %}

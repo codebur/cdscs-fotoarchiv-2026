@@ -1,0 +1,42 @@
+{% extends "partials/base.twig" %}
+
+{% block content %}
+    <div class="section">
+        <div class="container">
+            <div class="content">
+                <div class="columns">
+                    <div class="column">
+                        <div class="content">
+                            <img src="{{ base_url }}/assets/image/{{ meta.picture }}" alt="">
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="content">
+                            {{ content }}
+
+                            <ul class="col blog-index">
+                                {% set has_items = false %}
+                                {% for page in pages|sort_by(['meta', 'date']) %}
+                                    {% if (page.meta.type == 'blog') and (not page.hidden) %}
+                                        <li class="listitem">
+                                            <strong>{{ page.meta.date|date('D, j. M Y') }} – <a
+                                                        href="{{ page.url }}">{{ page.title }}</a></strong><br>
+                                            {{ page.meta.intro }}
+                                        </li>
+                                        {% set has_items = true %}
+                                    {% endif %}
+                                {% endfor %}
+                                {% if not has_items %}
+                                    <p class="info">Zur Zeit keine Blog-Einträge.</p>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
