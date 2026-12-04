@@ -1,14 +1,12 @@
 /** special css **/
 
 @font-face {
-    font-family: Eurostile;
-    src: url('../fonts/waukegan-ldo-font/WaukeganLdo-ax19.ttf');
-    font-weight: normal;
+    font-family: "Lexend";
+    src: url(../fonts/Lexend-VariableFont_wght.ttf);
 }
-@font-face {
-    font-family: Eurostile;
-    src: url('../fonts/waukegan-ldo-font/WaukeganLdoBold-ZVeK.ttf');
-    font-weight: bold;
+
+body, button, input, select, textarea {
+    font-family: Lexend;
 }
 
 @keyframes logoSwipe {
@@ -142,7 +140,7 @@ body,
     gap: 0.8rem;
     color: white;
     text-decoration: none;
-    font-family: Eurostile;
+    font-family: Lexend;
     font-size: 2rem;
     font-weight: bold;
     background-color:rgba(0,0,0,0.2);
@@ -225,7 +223,7 @@ ul > li > dd {
 }
 
 h1, h2, h3 {
-    font-family: Eurostile;
+    font-family: Lexend;
     text-transform: uppercase;
     color: #6E9EC6 !important;
 }
