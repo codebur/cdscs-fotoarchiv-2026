@@ -225,12 +225,12 @@ ul > li > dd {
 h1, h2, h3 {
     font-family: Lexend;
     text-transform: uppercase;
-    color: #6E9EC6 !important;
+    color: black !important;
 }
 
 h2 {
-    font-size: 3em !important;
-    font-weight: normal !important;
+    font-size: 40px !important;
+    font-weight: 600 !important;
 }
 h3 {
     margin-top: 1rem;
