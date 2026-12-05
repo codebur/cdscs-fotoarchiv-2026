@@ -21,57 +21,57 @@
             {% set path = "/assets/gallery/#{meta.gallery}/" %}
 
 {#            Via Images:#}
-{#            {% set list = GalleryImages.get(path) %}#}
+            {% set list = GalleryImages.get(path) %}
 
-            {% set images = gallery_data(meta.gallery) %}
-            {% set captions = gallery_captions(meta.gallery, meta.lang) %}
+{#            {% set images = gallery_data(meta.gallery) %}#}
+{#            {% set captions = gallery_captions(meta.gallery, meta.lang) %}#}
 
 {#            {{ dump(captions) }}#}
 
-            {% for filename, image in images %}
+{#            {% for filename, image in images %}#}
 
-                {% set caption = captions[filename] %}
+{#                {% set caption = captions[filename] %}#}
 {#                {{ dump(caption) }}#}
 
-                {% set title = caption.caption %}
+{#                {% set title = caption.caption %}#}
 
-                {% set description_r = [caption.title] %}
-                {% set description_r = description_r|merge([image.datetime|date('Y')]) %}
-                {% set description_r = description_r|merge(["#{image.dimensions}"]) %}
-                {% if (image.latitude > 0 and image.longitude > 0) %}
-                    {% set description_r = description_r|merge(["GPS: #{image.latitude|round(4)}, #{image.longitude|round(4)}"]) %}
-                {% endif %}
-                {% if (image.model) %}
-                    {% set description_r = description_r|merge([image.model]) %}
-                {% endif %}
-                {% if (image.film > 0) %}
-                    {% set description_r = description_r|merge(["<i class='fa fa-film'></i>"]) %}
-                {% endif %}
-                {% set description = description_r|join('&nbsp;&bull;&nbsp;') %}
+{#                {% set description_r = [caption.title] %}#}
+{#                {% set description_r = description_r|merge([image.datetime|date('Y')]) %}#}
+{#                {% set description_r = description_r|merge(["#{image.dimensions}"]) %}#}
+{#                {% if (image.latitude > 0 and image.longitude > 0) %}#}
+{#                    {% set description_r = description_r|merge(["GPS: #{image.latitude|round(4)}, #{image.longitude|round(4)}"]) %}#}
+{#                {% endif %}#}
+{#                {% if (image.model) %}#}
+{#                    {% set description_r = description_r|merge([image.model]) %}#}
+{#                {% endif %}#}
+{#                {% if (image.film > 0) %}#}
+{#                    {% set description_r = description_r|merge(["<i class='fa fa-film'></i>"]) %}#}
+{#                {% endif %}#}
+{#                {% set description = description_r|join('&nbsp;&bull;&nbsp;') %}#}
 
-                {% set alt = caption.alt %}
+{#                {% set alt = caption.alt %}#}
 
-                    <a href="{{ path }}/{{ filename }}"
-                       class="glightbox"
-                       data-glightbox="title: {{ title }}; description: {{ description }}"
-                    >
-                        <img src="{{ path }}/thumbnails/{{ filename }}"
-                             alt="{{ alt }}">
-                    </a>
-
-            {% endfor %}
-
-{#            {% for item in list %}#}
-
-{#                <a href="{{ path }}/{{ item.image }}"#}
-{#                   class="glightbox"#}
-{#                   data-glightbox="title: Expo 02 Neuchâtel; description: Die künstliche Insel"#}
-{#                >#}
-{#                    <img src="{{ path }}/{{ item.thumb }}"#}
-{#                         alt="Beschreibung">#}
-{#                </a>#}
+{#                    <a href="{{ path }}/{{ filename }}"#}
+{#                       class="glightbox"#}
+{#                       data-glightbox="title: {{ title }}; description: {{ description }}"#}
+{#                    >#}
+{#                        <img src="{{ path }}/thumbnails/{{ filename }}"#}
+{#                             alt="{{ alt }}">#}
+{#                    </a>#}
 
 {#            {% endfor %}#}
+
+            {% for item in list %}
+
+                <a href="{{ path }}/{{ item.image }}"
+                   class="glightbox"
+{#                   data-glightbox="title: Expo 02 Neuchâtel; description: Die künstliche Insel"#}
+                >
+                    <img src="{{ path }}/{{ item.thumb }}"
+                         alt="Beschreibung">
+                </a>
+
+            {% endfor %}
 
 {#            <a href="/assets/gallery/favourites/ExpoC09.jpeg"#}
 {#               class="glightbox"#}

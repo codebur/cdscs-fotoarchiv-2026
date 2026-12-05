@@ -31,3 +31,6 @@ cmake-build-*/
 # IntelliJ build output
 out/
 config/config.yml
+assets/gallery/2026/gourmet/*.jpeg
+assets/gallery/2026/gourmet/thumbnails/2026gourmet - 01.jpeg
+assets/gallery/2026/gourmet/thumbnails/*.jpeg

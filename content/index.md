@@ -1,12 +1,11 @@
 ---
-template: gallery
+template: content
 has-content: true
 sequence: 1
 lang: 'de'
-gallery: 'favourites'
-title: Fotos
+title: CDSCS Fotoarchiv
 ---
 
-# Meine Highlights
+# Content
 
-Dies ist das erste Album mit ein paar ausgesuchten Fotos. Es werden weitere Alben dazukommen.
+Dies ist die Startseite des CDSCS Fotoarchivs
