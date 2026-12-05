@@ -34,3 +34,5 @@ out/
 config/config.yml
 assets/gallery/2026/gourmet/*.jpeg
 assets/gallery/2026/gourmet/thumbnails/*.jpeg
+assets/gallery/2026/gourmet/
+assets/gallery/2026/sommer/

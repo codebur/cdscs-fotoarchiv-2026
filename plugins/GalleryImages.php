@@ -26,7 +26,7 @@ class GalleryImages extends AbstractPicoPlugin
                     if (filetype($path . $file) == 'file' && substr($file, 0, 1) != '.') {
                         $result[] = [
                             'image' => $file,
-                            'thumb' => 'thumbnails/' . basename($file)
+                            'thumb' => 'thumbnails/' . pathinfo($file, PATHINFO_FILENAME) . '.jpg'
                         ];
                     }
                 }
